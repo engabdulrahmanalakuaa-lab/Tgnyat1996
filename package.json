@@ -3,9 +3,12 @@
   "version": "2.0.0",
   "description": "نظام مطعم متكامل - تقنيات سوفت",
   "main": "main.js",
+  "author": "عبدالرحمن الاكوع",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win --x64",
+    "dist": "electron-builder --win --x64 --publish never",
+    "build": "electron-builder --win --x64",
+    "pack": "electron-builder --win --x64 --dir",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
@@ -16,24 +19,45 @@
   },
   "devDependencies": {
     "electron": "^30.0.0",
-    "electron-builder": "^24.13.3"
+    "electron-builder": "^24.13.3",
+    "electron-rebuild": "^3.1.5"
   },
   "build": {
     "appId": "com.technologies-soft.pos",
     "productName": "تقنيات سوفت - مطعم",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
     "win": {
-      "target": "nsis",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "certificateFile": null,
+      "certificatePassword": null,
+      "signingHashAlgorithms": ["sha256"],
       "requestedExecutionLevel": "requireAdministrator"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
+      "allowToChangeDesktopShortcut": true,
       "createDesktopShortcut": true,
-      "shortcutName": "تقنيات سوفت"
+      "createStartMenuShortcut": true,
+      "shortcutName": "تقنيات سوفت - مطعم"
     },
     "files": [
-      "**/*",
-      "!dist"
-    ]
+      "main.js",
+      "index.html",
+      "renderer.js",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "main.js"
+    }
   }
 }
